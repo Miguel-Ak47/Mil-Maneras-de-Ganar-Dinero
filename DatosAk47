@@ -1,0 +1,180 @@
+import { useState } from "react"; import { motion } from "framer-motion"; import { Button } from "@/components/ui/button"; import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"; import { Input } from "@/components/ui/input"; import { Textarea } from "@/components/ui/textarea"; import { Badge } from "@/components/ui/badge"; import { Check, Star, Sparkles, Mail, ArrowRight, Menu, X, Shield, Rocket, Zap } from "lucide-react";
+
+// ⚙️ Instrucciones rápidas: // - Reemplaza "TuMarca" y los textos con tu contenido. // - Todo está en un único componente para que puedas copiar/pegar. // - Usa Tailwind para estilos y shadcn/ui para componentes. // - Animaciones suaves con Framer Motion.
+
+export default function LandingModerna() { const [menuAbierto, setMenuAbierto] = useState(false);
+
+const features = [ { icon: <Sparkles className="h-6 w-6" aria-hidden />, titulo: "Diseño elegante", texto: "Interfaz limpia, minimalista y enfocada en la conversión.", }, { icon: <Zap className="h-6 w-6" aria-hidden />, titulo: "Rendimiento veloz", texto: "Cargas rápidas y animaciones fluidas listas para producción.", }, { icon: <Shield className="h-6 w-6" aria-hidden />, titulo: "Seguro por defecto", texto: "Buenas prácticas de accesibilidad y componentes robustos.", }, ];
+
+const planes = [ { nombre: "Inicial", precio: "$9", periodo: "/mes", puntos: ["1 proyecto", "Soporte por email", "Actualizaciones menores"], destacado: false, }, { nombre: "Profesional", precio: "$29", periodo: "/mes", puntos: ["Proyectos ilimitados", "Soporte prioritario", "Integraciones Pro"], destacado: true, }, { nombre: "Empresa", precio: "$99", periodo: "/mes", puntos: ["SLAs dedicados", "Onboarding guiado", "Funciones avanzadas"], destacado: false, }, ];
+
+const testimonios = [ { nombre: "María G.", rol: "CMO en NovaTech", texto: "En una semana pasamos de idea a una landing lista para captar clientes. Súper recomendable.", }, { nombre: "Julián R.", rol: "Fundador de Kivi", texto: "El diseño luce pulido y las conversiones mejoraron desde el primer día.", }, ];
+
+return ( <div className="min-h-screen bg-gradient-to-b from-white to-slate-50 text-slate-900"> {/* NAVBAR */} <header className="sticky top-0 z-50 backdrop-blur bg-white/70 border-b border-slate-200"> <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between"> <div className="flex items-center gap-2"> <Rocket className="h-6 w-6" /> <span className="font-bold tracking-tight">TuMarca</span> </div> <nav className="hidden md:flex items-center gap-6"> <a href="#caracteristicas" className="hover:opacity-80">Características</a> <a href="#precios" className="hover:opacity-80">Precios</a> <a href="#contacto" className="hover:opacity-80">Contacto</a> <Button className="rounded-2xl">Empezar</Button> </nav> <button className="md:hidden p-2 rounded-xl border border-slate-200" onClick={() => setMenuAbierto((v) => !v)} aria-label={menuAbierto ? "Cerrar menú" : "Abrir menú"} > {menuAbierto ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />} </button> </div> {menuAbierto && ( <div className="md:hidden border-t border-slate-200"> <div className="px-4 py-3 flex flex-col gap-3"> <a href="#caracteristicas" className="py-2">Características</a> <a href="#precios" className="py-2">Precios</a> <a href="#contacto" className="py-2">Contacto</a> <Button className="rounded-2xl">Empezar</Button> </div> </div> )} </header>
+
+{/* HERO */}
+  <section className="max-w-6xl mx-auto px-4 pt-16 pb-20">
+    <div className="grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <motion.h1
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-4xl md:text-5xl font-extrabold tracking-tight"
+        >
+          Lanza sitios modernos en minutos
+        </motion.h1>
+        <p className="mt-4 text-slate-600 text-lg">
+          Plantilla optimizada para convertir: diseño limpio, componentes reutilizables y
+          rendimiento excelente.
+        </p>
+        <div className="mt-6 flex flex-col sm:flex-row gap-3">
+          <Button className="rounded-2xl flex items-center gap-2 text-base py-6 px-6">
+            Empieza gratis <ArrowRight className="h-4 w-4" />
+          </Button>
+          <Button variant="outline" className="rounded-2xl text-base py-6 px-6">
+            Ver demo
+          </Button>
+        </div>
+        <div className="mt-6 flex items-center gap-3">
+          <Badge className="rounded-xl">Sin tarjeta</Badge>
+          <div className="flex items-center text-slate-500 text-sm gap-1">
+            <Star className="h-4 w-4 fill-current" /> 4.9/5 por 1.200+ usuarios
+          </div>
+        </div>
+      </div>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.1 }}
+        className="relative"
+      >
+        <div className="aspect-video w-full rounded-2xl bg-gradient-to-br from-slate-100 to-slate-200 shadow-xl border border-slate-200 p-4">
+          <div className="h-full w-full rounded-xl bg-white grid place-items-center text-slate-500">
+            {/* Aquí puedes incrustar una imagen o mockup */}
+            <span className="text-sm">Coloca aquí tu captura o mockup</span>
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  </section>
+
+  {/* CARACTERÍSTICAS */}
+  <section id="caracteristicas" className="max-w-6xl mx-auto px-4 pb-16">
+    <div className="grid md:grid-cols-3 gap-6">
+      {features.map((f, i) => (
+        <Card key={i} className="rounded-2xl shadow-sm">
+          <CardHeader className="flex-row items-center gap-3">
+            <div className="p-2 rounded-xl bg-slate-100 border border-slate-200">{f.icon}</div>
+            <CardTitle className="text-xl">{f.titulo}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-slate-600">{f.texto}</p>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+  </section>
+
+  {/* TESTIMONIOS */}
+  <section className="max-w-6xl mx-auto px-4 pb-16">
+    <div className="grid md:grid-cols-2 gap-6">
+      {testimonios.map((t, i) => (
+        <Card key={i} className="rounded-2xl">
+          <CardHeader>
+            <CardTitle className="text-lg">{t.nombre} · <span className="font-normal text-slate-500">{t.rol}</span></CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-slate-600">“{t.texto}”</p>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+  </section>
+
+  {/* PRECIOS */}
+  <section id="precios" className="max-w-6xl mx-auto px-4 pb-16">
+    <div className="text-center mb-8">
+      <h2 className="text-3xl font-bold tracking-tight">Planes y precios</h2>
+      <p className="text-slate-600 mt-2">Elige el plan que se ajuste a tus necesidades.</p>
+    </div>
+    <div className="grid md:grid-cols-3 gap-6">
+      {planes.map((p, i) => (
+        <Card key={i} className={`rounded-2xl ${p.destacado ? "border-2" : ""}`}>
+          <CardHeader>
+            <div className="flex items-center justify-between">
+              <CardTitle className="text-xl">{p.nombre}</CardTitle>
+              {p.destacado && <Badge className="rounded-xl">Más popular</Badge>}
+            </div>
+            <div className="mt-2 text-3xl font-extrabold">{p.precio} <span className="text-base font-medium text-slate-500">{p.periodo}</span></div>
+          </CardHeader>
+          <CardContent>
+            <ul className="space-y-2">
+              {p.puntos.map((pt, idx) => (
+                <li key={idx} className="flex items-center gap-2 text-slate-600">
+                  <Check className="h-4 w-4" /> {pt}
+                </li>
+              ))}
+            </ul>
+            <Button className="w-full mt-4 rounded-2xl">Elegir {p.nombre}</Button>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+  </section>
+
+  {/* CONTACTO */}
+  <section id="contacto" className="max-w-6xl mx-auto px-4 pb-24">
+    <div className="grid md:grid-cols-2 gap-8 items-start">
+      <div>
+        <h3 className="text-2xl font-bold tracking-tight">¿Listo para empezar?</h3>
+        <p className="text-slate-600 mt-2">
+          Déjanos un mensaje y te responderemos pronto. También puedes escribirnos a
+          <span className="font-medium"> contacto@tumarca.com</span>.
+        </p>
+        <ul className="mt-4 space-y-2 text-slate-600">
+          <li className="flex gap-2 items-center"><Mail className="h-4 w-4" /> Soporte 24/7</li>
+          <li className="flex gap-2 items-center"><Shield className="h-4 w-4" /> Privacidad garantizada</li>
+        </ul>
+      </div>
+      <Card className="rounded-2xl">
+        <CardContent className="pt-6">
+          <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="text-sm text-slate-600">Nombre</label>
+                <Input placeholder="Tu nombre" required className="mt-1" />
+              </div>
+              <div>
+                <label className="text-sm text-slate-600">Email</label>
+                <Input type="email" placeholder="tucorreo@ejemplo.com" required className="mt-1" />
+              </div>
+            </div>
+            <div>
+              <label className="text-sm text-slate-600">Mensaje</label>
+              <Textarea placeholder="Cuéntanos sobre tu proyecto" className="mt-1 min-h-[120px]" />
+            </div>
+            <Button type="submit" className="rounded-2xl">Enviar</Button>
+          </form>
+        </CardContent>
+      </Card>
+    </div>
+  </section>
+
+  {/* FOOTER */}
+  <footer className="border-t border-slate-200 py-10">
+    <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="flex items-center gap-2 text-slate-600">
+        <Rocket className="h-5 w-5" /> © {new Date().getFullYear()} TuMarca. Todos los derechos reservados.
+      </div>
+      <div className="flex items-center gap-4 text-sm text-slate-600">
+        <a href="#" className="hover:opacity-80">Términos</a>
+        <a href="#" className="hover:opacity-80">Privacidad</a>
+        <a href="#" className="hover:opacity-80">Cookies</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+); }
+
